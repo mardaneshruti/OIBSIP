@@ -1,4 +1,4 @@
-# ATM Machine Simulation (Java)
+# ATM Machine Simulation 
 
 A simple console-based ATM simulation written in Java. The user logs in with a User ID and PIN, then can check transaction history, withdraw, deposit, and transfer money between accounts.
 
@@ -93,8 +93,3 @@ Please collect your cash. New balance: Rs.4000.0
 - Add a "Check Balance" option
 - Add a "Change PIN" option
 - Add a GUI using Java Swing
-
-## Author
-
-Shruti V. Mardane
-B.Sc. Computer Science
