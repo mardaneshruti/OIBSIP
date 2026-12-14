@@ -92,12 +92,6 @@ java -cp ".:mysql-connector-j-8.x.x.jar" ReservationSystem
 
 Replace `8.x.x` with the version of the jar you downloaded.
 
-### 6. Default login
-
-| Username | Password |
-|---|---|
-| `admin` | `admin123` |
-
 ---
 
 ## Database Design
@@ -212,18 +206,6 @@ Yes -> DELETE from bookings        No -> nothing happens
 
 ---
 
-## Key Points (useful for viva)
-
-- **PreparedStatement** is used for every query, which prevents SQL injection.
-- **try-with-resources** closes connections, statements and result sets automatically.
-- **Passwords are hashed** with SHA-256, so they are not stored as plain text.
-- **PNR uniqueness** comes from the primary key. If a random PNR already exists, MySQL reports error 1062 and the code generates a new one.
-- **Strict date parsing** (`ResolverStyle.STRICT`) rejects impossible dates.
-- **DocumentListener** on the train number field gives the live auto-fill of the train name.
-- **Explicit driver loading** with `Class.forName` gives a clear startup message if the jar is missing.
-- **Separation of concerns:** the UI classes call the database methods and never write SQL themselves.
-
----
 
 ## Troubleshooting
 
@@ -240,18 +222,4 @@ Yes -> DELETE from bookings        No -> nothing happens
 
 ---
 
-## Notes
 
-- **Do not upload your real MySQL password.** Before putting this project on GitHub or sharing the file, change `DB_PASSWORD` back to a placeholder such as `"your_password"`.
-- SHA-256 is fine for a college project. A real system would use a salted, slow hash such as BCrypt or PBKDF2.
-- Any logged-in user can cancel any PNR. The `booked_by` column is stored if you want to restrict this later.
-
----
-
-## Possible Improvements
-
-- Add a user registration screen
-- Let users cancel only their own bookings
-- Add seat availability and fare calculation
-- Add a booking history view
-- Replace the date text field with a date picker
